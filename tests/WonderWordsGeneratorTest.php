@@ -80,6 +80,41 @@ class WonderWordsGeneratorTest extends BaseTestCase
         WonderWordsGenerator::phrase(' ', -1, 1);
     }
 
+    public function testSlug()
+    {
+        Adjective::setWordList(['Funny']);
+        Noun::setWordList(['Mug']);
+
+        $this->assertEquals('funny-mug', WonderWordsGenerator::slug());
+        $this->assertEquals('funny_mug', WonderWordsGenerator::slug(1, 1, '_'));
+    }
+
+    public function testSlugNormalizesSpecialCharacters()
+    {
+        Adjective::setWordList(['Bright & Bold!']);
+        Noun::setWordList(['Ice Cream']);
+
+        $this->assertEquals('bright-bold-ice-cream', WonderWordsGenerator::slug());
+    }
+
+    public function testSlugWordCount()
+    {
+        $slug = WonderWordsGenerator::slug(2, 3);
+        $this->assertCount(5, explode('-', $slug));
+    }
+
+    public function testSlugZeroWordsThrowsException()
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        WonderWordsGenerator::slug(0, 0);
+    }
+
+    public function testSlugNegativeWordsThrowsException()
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        WonderWordsGenerator::slug(-1, 1);
+    }
+
     public function testProxyMethods()
     {
         \NavisBorealis\WonderwordsPhp\Words\Adverb::setWordList(['quickly']);

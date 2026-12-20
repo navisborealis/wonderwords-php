@@ -42,6 +42,25 @@ class WonderWordsProvider extends Base
     }
 
     /**
+     * Generate a random URL-friendly slug combining adjectives and nouns.
+     *
+     * @param int    $numAdjectives number of adjectives to generate
+     * @param int    $numNouns      number of nouns to generate
+     * @param string $separator     separator between words
+     *
+     * @return string the generated slug
+     *
+     * @throws \InvalidArgumentException if word counts are negative or zero
+     */
+    public function wonderWordsSlug(
+        int $numAdjectives = 1,
+        int $numNouns = 1,
+        string $separator = '-'
+    ): string {
+        return WonderWordsGenerator::slug($numAdjectives, $numNouns, $separator);
+    }
+
+    /**
      * Generate a bare-bone sentence.
      * Example: `A fluffy cat quickly runs.`.
      *

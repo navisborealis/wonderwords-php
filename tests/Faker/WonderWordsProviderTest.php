@@ -35,6 +35,15 @@ class WonderWordsProviderTest extends TestCase
         $this->assertStringContainsString(' ', $phrase);
     }
 
+    public function testWonderWordsSlug(): void
+    {
+        $slug = $this->faker->wonderWordsSlug();
+        $this->assertIsString($slug);
+        $this->assertNotEmpty($slug);
+        $this->assertStringContainsString('-', $slug);
+        $this->assertSame(strtolower($slug), $slug);
+    }
+
     public function testWonderWordsBareBoneSentence(): void
     {
         $sentence = $this->faker->wonderWordsBareBoneSentence();

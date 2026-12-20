@@ -59,6 +59,32 @@ class WonderWordsGenerator
         return $stringCaseFunction ? $stringCaseFunction($phrase) : ucwords($phrase, $separator);
     }
 
+    /**
+     * Generate a random URL-friendly slug combining adjectives and nouns.
+     *
+     * Delegates word selection and validation to {@see self::phrase()},
+     * lowercases the output, and normalizes non-alphanumeric characters
+     * (useful when custom word lists contain spaces or punctuation).
+     *
+     * @param int    $numAdjectives number of adjectives to generate
+     * @param int    $numNouns      number of nouns to generate
+     * @param string $separator     separator between words
+     *
+     * @return string the generated slug
+     *
+     * @throws \InvalidArgumentException if word counts are negative or zero
+     */
+    public static function slug(
+        int $numAdjectives = 1,
+        int $numNouns = 1,
+        string $separator = '-'
+    ): string {
+        $phrase = self::phrase($separator, $numAdjectives, $numNouns, 'strtolower');
+        $slug = (string) preg_replace('/[^a-z0-9]+/', $separator, $phrase);
+
+        return trim($slug, $separator);
+    }
+
     public static function adjective(array $options = []): string
     {
         return Adjective::randomWord($options);

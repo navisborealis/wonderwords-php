@@ -13,6 +13,7 @@ Generate random words, phrases, and grammatically correct english sentences in P
 - [Installation](#installation)
 - [Usage](#usage)
   - [Phrases](#phrases)
+  - [Slugs](#slugs)
   - [Words](#words)
   - [Sentences](#sentences)
   - [Profanity Filtering](#profanity-filtering)
@@ -44,7 +45,7 @@ $projectName = WonderWordsGenerator::phrase() . ' Project';
 $sentence = WonderWordsSentence::simpleSentence();
 
 // 4. Create random URL slugs (e.g., "blushing-inspection")
-$slug = WonderWordsGenerator::phrase('-', 1, 1, 'strtolower');
+$slug = WonderWordsGenerator::slug();
 ```
 
 ## Usage
@@ -110,6 +111,26 @@ use NavisBorealis\WonderwordsPhp\WonderWordsGenerator;
 echo WonderWordsGenerator::phrase(' ', 1, 1, function ($phrase) {
     return ucfirst($phrase);
 }); // Output: Blushing inspection
+```
+
+### Slugs
+
+Generate lowercase, URL-friendly slugs combining adjectives and nouns. Non-alphanumeric characters (such as spaces or punctuation in custom word lists) are normalized to the separator.
+
+```php
+public static function slug(
+    int $numAdjectives = 1,
+    int $numNouns = 1,
+    string $separator = '-'
+): string
+```
+
+```php
+use NavisBorealis\WonderwordsPhp\WonderWordsGenerator;
+
+echo WonderWordsGenerator::slug();          // Output: blushing-inspection
+echo WonderWordsGenerator::slug(2, 1);      // Output: receptive-weary-disease
+echo WonderWordsGenerator::slug(1, 1, '_'); // Output: blushing_inspection
 ```
 
 ### Words
